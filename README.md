@@ -1,8 +1,8 @@
-\# PRI-Aware Feature Engineering for Radar Pulse Deinterleaving
+# PRI-Aware Feature Engineering for Radar Pulse Deinterleaving
 
 
 
-\*\*Status: 🚧 Active research — DRDO Internship Project (Naval Warfare Division)\*\*
+Status: 🚧 Active research — DRDO Internship Project (Naval Warfare Division)\*\*
 
 
 
@@ -10,11 +10,11 @@ An ablation study on the Turing Synthetic Radar Dataset (TSRD), investigating wh
 
 
 
-\---
+---
 
 
 
-\## Attribution
+## Attribution
 
 
 
@@ -38,11 +38,11 @@ This repository contains my own experiments, bug fixes, analysis scripts, and (u
 
 
 
-\---
+---
 
 
 
-\## Project Status
+## Project Status
 
 
 
@@ -64,27 +64,27 @@ This is an active internship project. The roadmap below reflects real progress, 
 
 
 
-\---
+---
 
 
 
-\## What's Been Done So Far
+## What's Been Done So Far
 
 
 
-\### Environment Setup
+### Environment Setup
 
 Installed the official `turing\_deinterleaving\_challenge` package in a clean virtual environment. Resolved a missing `huggingface\_hub` dependency and corrected an environment variable name mismatch (`HUGGING\_FACE\_TOKEN`, not `HF\_TOKEN` as initially assumed from incomplete documentation).
 
 
 
-\### Data Access
+### Data Access
 
 Downloaded individual `.h5` pulse train files directly via `huggingface\_hub.snapshot\_download`, bypassing a bug in the package's own `download\_dataset()` helper function — its hardcoded `allow\_patterns` (e.g. `test/\*.h5`) does not match the dataset's actual folder structure (`stare/test\_stare/`, `scan/test\_scan/`, etc.).
 
 
 
-\### Baseline Reproduction
+### Baseline Reproduction
 
 Using the `DeinterleavingChallengeDataset` class in windowed mode (`window\_length=1024`), I ran HDBSCAN clustering on real pulse train windows and computed V-measure and ARI against ground-truth emitter labels using the official `evaluate\_labels` function.
 
@@ -108,17 +108,17 @@ The official baseline applies HDBSCAN directly to raw PDWs with no normalization
 
 
 
-\### Bug Found in Reference Implementation
+### Bug Found in Reference Implementation
 
 The official `examples/identity\_model.ipynb` notebook calls `pt\_data, emitter\_l = tdc\_stare\[0]` in windowed mode, but `DeinterleavingChallengeDataset.\_\_getitem\_\_` only returns a single sliced PDW array (no labels) when `window\_length` is set. The same unpacking pattern also appears inside `evaluate\_model\_on\_dataset`, suggesting this is a real, unaddressed bug in the current version of the library rather than a one-off notebook error. Worked around it by manually slicing both `data` and `labels` using `start\_files\_and\_indices`.
 
 
 
-\---
+---
 
 
 
-\## Project Structure
+## Project Structure
 
 ├── check\_token.py              # Verify HuggingFace token is loading correctly
 
@@ -158,7 +158,7 @@ The official `examples/identity\_model.ipynb` notebook calls `pt\_data, emitter\
 
 └── src/                        # Original package source (Alan Turing Institute)
 
-\## Setup
+## Setup
 
 
 
@@ -184,11 +184,11 @@ HUGGING\_FACE\_TOKEN=hf\_your\_token\_here
 
 
 
-\---
+---
 
 
 
-\## Next Steps
+## Next Steps
 
 
 
