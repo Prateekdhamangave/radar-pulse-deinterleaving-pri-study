@@ -1,0 +1,5 @@
+config,mean_v,median_v,mean_ari
+raw,0.4025,0.3904,0.1811
+scaled,0.8263,0.8827,0.7825
+pri_only,0.0,0.0,0.0
+augmented,0.8263,0.8827,0.7825
